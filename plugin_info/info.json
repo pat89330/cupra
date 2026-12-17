@@ -1,0 +1,16 @@
+{
+    "id": "cupraConnect",
+    "name": "CUPRA Connect",
+    "description": {
+        "fr_FR": "Récupération des données des véhicules CUPRA via le service Volkswagen EU Data Act."
+    },
+    "utilization": "Nécessite un identifiant Volkswagen et une demande continue de données active sur le portail Volkswagen Group EU Data Act. Plugin autonome en lecture seule.",
+    "licence": "AGPL-3.0",
+    "author": "Pat89",
+    "require": "4.4",
+    "category": "devicecommunication",
+    "hasDependency": false,
+    "hasOwnDeamon": false,
+    "documentation": "https://github.com/pat89330/cupra#readme",
+    "issue": "https://github.com/pat89330/cupra/issues"
+}
