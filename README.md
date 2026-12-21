@@ -13,20 +13,28 @@ Le plugin fonctionne de manière autonome et en lecture seule.
 
 ## Fonctionnalités
 
-- Connexion au portail Volkswagen Group EU Data Act avec un identifiant Volkswagen.
+- Connexion au portail Volkswagen Group EU Data Act via l'authentification du constructeur CUPRA.
 - Récupération des véhicules associés au compte.
 - Découverte des véhicules et de leurs données disponibles.
 - Création automatique des équipements correspondant aux véhicules.
 - Création dynamique des commandes d'information à partir des données fournies par Volkswagen.
 - Traduction en français des noms des commandes reconnus par le plugin.
 - Synchronisation périodique des données.
+- Déclenchement manuel d'une synchronisation depuis la commande dédiée de l'équipement véhicule.
 - Identification visuelle des modèles CUPRA pris en charge.
 
 ## Prérequis
 
-- Jeedom 4.4 ou supérieur.
-- Un identifiant Volkswagen (adresse e-mail et mot de passe) permettant d'accéder au portail **Volkswagen Group EU Data Act**.
+### Prérequis côté véhicule et compte
+
+- **Compte principal et accès à distance** : le véhicule doit être rattaché à l'utilisateur principal dans l'application My CUPRA, avec un abonnement CUPRA Connect actif.
+- **Mode de confidentialité** : depuis l'écran du véhicule, vérifier que le mode privé ou confidentialité maximale est désactivé (véhicule en mode en ligne), afin que les données télémétriques puissent être transmises.
 - Un véhicule compatible, associé au compte sur le portail.
+
+### Prérequis côté Jeedom
+
+- Jeedom 4.4 ou supérieur.
+- Un compte CUPRA actif, avec l'adresse e-mail et le mot de passe utilisés dans l'application My CUPRA.
 - Une connexion Internet permettant à Jeedom de communiquer avec les services Volkswagen Group.
 
 ### Demande préalable des données du véhicule
@@ -34,7 +42,7 @@ Le plugin fonctionne de manière autonome et en lecture seule.
 Avant de configurer le plugin dans Jeedom, il est indispensable d'activer la mise à disposition continue des données sur le portail :
 
 1. Ouvrir le portail [Volkswagen Group EU Data Act](https://eu-data-act.vwgroup-datahub.com/).
-2. Se connecter avec son identifiant Volkswagen. Les mêmes identifiants seront utilisés dans la configuration du plugin Jeedom.
+2. Sélectionner **CUPRA**. Le portail redirige vers le service d'authentification du constructeur : se connecter avec ses identifiants CUPRA. Le portail EU Data Act reprend ensuite la main pour terminer la configuration.
 3. Accéder à **Clusters de données**, puis à **Vue d'ensemble du véhicule**.
 4. Si le véhicule n'est pas encore associé au compte, suivre la procédure proposée par le portail pour le connecter et donner les autorisations nécessaires.
 5. Cliquer sur **« Obtenir des données personnalisées pour le véhicule »**.
@@ -53,15 +61,15 @@ Installer le plugin CUPRA Connect dans Jeedom, puis l'activer depuis la page de 
 
 Après installation ou mise à jour, le plugin prépare automatiquement son répertoire sécurisé destiné aux sessions de connexion.
 
-## Configuration des identifiants Volkswagen
+## Configuration des identifiants CUPRA
 
 1. Ouvrir la configuration du plugin dans Jeedom.
-2. Renseigner l'adresse e-mail de l'identifiant Volkswagen utilisé sur le portail EU Data Act.
-3. Renseigner le mot de passe correspondant.
+2. Renseigner l'adresse e-mail du compte CUPRA utilisé dans l'application My CUPRA.
+3. Renseigner le mot de passe correspondant à ce compte CUPRA.
 4. Cliquer sur **Connexion**.
-5. Attendre la connexion aux services Volkswagen et la synchronisation initiale.
+5. Attendre la connexion aux services CUPRA et la synchronisation initiale.
 
-Le plugin prend en charge un seul compte Volkswagen.
+Le plugin prend en charge un seul compte CUPRA.
 
 Le mot de passe est conservé de manière sécurisée dans la configuration du plugin. Lors d'une modification ultérieure, laisser le champ du mot de passe vide permet de conserver le mot de passe déjà enregistré.
 
@@ -98,6 +106,16 @@ Par la suite, le plugin utilise la tâche périodique native de Jeedom pour lanc
 Le plugin évite les synchronisations simultanées grâce à un mécanisme de verrouillage. Les jeux de données inchangés ne sont pas retraités inutilement.
 
 La fréquence de mise à disposition des nouvelles données dépend toutefois de Volkswagen Group : une synchronisation Jeedom ne garantit pas que de nouvelles données soient disponibles à chaque passage.
+
+### Forçage manuel
+
+La commande **« Forçage synchronisation »**, disponible sur l'équipement du véhicule, permet de déclencher manuellement une synchronisation avec le portail Volkswagen Group EU Data Act.
+
+Elle effectue exactement le même traitement que la synchronisation automatique : elle récupère les jeux de données déjà mis à disposition par Volkswagen.
+
+Elle ne demande pas de nouvelles données au véhicule et ne modifie aucun paramètre de celui-ci.
+
+**À utiliser avec parcimonie !** Les données étant normalement synchronisées automatiquement toutes les 15 minutes, les déclenchements manuels répétés n'apportent généralement rien.
 
 En cas de problème, consulter le journal **cupraConnect** dans Jeedom.
 

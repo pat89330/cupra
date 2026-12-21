@@ -227,6 +227,29 @@ class cupraConnect extends eqLogic
      * Les noms Volkswagen sont conservés sans traduction.
      */
     /**
+     * Crée ou récupère la commande de forçage manuel de synchronisation.
+     */
+    public function createForceSyncCmd()
+    {
+        $cmd = $this->getCmd('action', 'force_sync');
+
+        if (!is_object($cmd)) {
+            $cmd = new cmd();
+            $cmd->setLogicalId('force_sync');
+            $cmd->setEqLogic_id($this->getId());
+            $cmd->setType('action');
+            $cmd->setSubType('other');
+        }
+
+        $cmd->setName('Forçage synchronisation');
+        $cmd->setIsVisible(1);
+        $cmd->setIsHistorized(0);
+        $cmd->save();
+
+        return $cmd;
+    }
+
+    /**
      * Retourne le nom français d'une commande CUPRA.
      * Les dataFieldName inconnus restent affichés tels quels.
      */
@@ -941,6 +964,7 @@ class cupraConnect extends eqLogic
         $eqLogic->setConfiguration('role', $vehicle['role'] ?? '');
 
         $eqLogic->save();
+        $eqLogic->createForceSyncCmd();
 
         return $eqLogic;
     }
@@ -948,8 +972,57 @@ class cupraConnect extends eqLogic
 
 /**
  * Classe des commandes CUPRA.
- * Les commandes du plugin sont en lecture seule.
  */
-class cupraConnectCmd extends cmd {
+class cupraConnectCmd extends cmd
+{
+    public function execute($_options = array())
+    {
+        if ($this->getLogicalId() !== 'force_sync') {
+            return;
+        }
+
+        try {
+            $result = cupraConnect::synchronize();
+
+            if (!is_array($result)) {
+                throw new RuntimeException('Résultat de synchronisation invalide.');
+            }
+
+            if (!empty($result['busy'])) {
+                $message = 'Forçage impossible : une synchronisation CUPRA est déjà en cours.';
+                log::add('cupraConnect', 'info', $message);
+                return $message;
+            }
+
+            if (empty($result['success'])) {
+                throw new RuntimeException('La synchronisation CUPRA a échoué.');
+            }
+
+            $errorCount = (int) ($result['errorCount'] ?? 0);
+            $message = (string) ($result['message'] ?? 'Synchronisation CUPRA terminée.');
+
+            log::add(
+                'cupraConnect',
+                $errorCount > 0 ? 'warning' : 'info',
+                'Forçage manuel terminé : ' .
+                (int) ($result['processed'] ?? 0) . ' dataset(s), ' .
+                (int) ($result['commands'] ?? 0) . ' commande(s), ' .
+                $errorCount . ' erreur(s).'
+            );
+
+            return $message . ' ' . $errorCount . ' erreur(s).';
+
+        } catch (Throwable $e) {
+            log::add(
+                'cupraConnect',
+                'error',
+                'Échec du forçage manuel CUPRA (détail masqué).'
+            );
+
+            throw new Exception(
+                'La synchronisation CUPRA a échoué. Consultez le journal du plugin.'
+            );
+        }
+    }
 }
 

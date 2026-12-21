@@ -4,7 +4,7 @@
     "description": {
         "fr_FR": "Récupération des données des véhicules CUPRA via le service Volkswagen EU Data Act."
     },
-    "utilization": "Nécessite un identifiant Volkswagen et une demande continue de données active sur le portail Volkswagen Group EU Data Act. Plugin autonome en lecture seule.",
+    "utilization": "Nécessite un compte CUPRA actif et une demande continue de données préalablement configurée sur le portail Volkswagen Group EU Data Act. Plugin autonome en lecture seule.",
     "licence": "AGPL-3.0",
     "author": "Pat89",
     "require": "4.4",
