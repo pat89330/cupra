@@ -8,9 +8,9 @@ if (!isConnect('admin')) {
     die();
 }
 
-require_once dirname(__FILE__) . '/../core/class/cupraConnect.class.php';
+require_once dirname(__FILE__) . '/../core/class/eCupra.class.php';
 
-$accounts = cupraConnect::getAccounts();
+$accounts = eCupra::getAccounts();
 $account = count($accounts) > 0 ? $accounts[0] : array();
 
 $email = isset($account['email']) ? $account['email'] : '';
@@ -87,4 +87,4 @@ $hasAccount = !empty($account['id']);
     </fieldset>
 </div>
 
-<?php include_file('desktop', 'cupraConnect_configuration', 'js', 'cupraConnect'); ?>
+<?php include_file('desktop', 'eCupra_configuration', 'js', 'eCupra'); ?>

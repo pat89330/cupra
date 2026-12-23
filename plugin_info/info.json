@@ -1,6 +1,6 @@
 {
-    "id": "cupraConnect",
-    "name": "CUPRA Connect",
+    "id": "eCupra",
+    "name": "eCupra",
     "description": {
         "fr_FR": "Récupération des données des véhicules CUPRA via le service Volkswagen EU Data Act."
     },

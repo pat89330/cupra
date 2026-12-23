@@ -3,7 +3,7 @@
 /**
  * Prépare le répertoire sécurisé des sessions CUPRA.
  */
-function cupraConnect_ensureSessionDirectory()
+function eCupra_ensureSessionDirectory()
 {
     $sessionDirectory = dirname(__FILE__) . '/../data/sessions';
 
@@ -30,12 +30,12 @@ function cupraConnect_ensureSessionDirectory()
     }
 }
 
-function cupraConnect_install()
+function eCupra_install()
 {
-    cupraConnect_ensureSessionDirectory();
+    eCupra_ensureSessionDirectory();
 }
 
-function cupraConnect_update()
+function eCupra_update()
 {
-    cupraConnect_ensureSessionDirectory();
+    eCupra_ensureSessionDirectory();
 }

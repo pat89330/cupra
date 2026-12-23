@@ -1,9 +1,9 @@
-# CUPRA Connect
+# eCupra
 
 Plugin Jeedom permettant de récupérer les données des véhicules CUPRA à partir du portail officiel **Volkswagen Group EU Data Act** : `https://eu-data-act.vwgroup-datahub.com/`.
 
-- **Identifiant :** `cupraConnect`
-- **Nom :** CUPRA Connect
+- **Identifiant :** `eCupra`
+- **Nom :** eCupra
 - **Auteur :** Pat89
 - **Licence :** AGPL-3.0
 - **Version minimale de Jeedom :** 4.4
@@ -57,7 +57,7 @@ La disponibilité des données dépend du véhicule, de son équipement et des i
 
 ## Installation
 
-Installer le plugin CUPRA Connect dans Jeedom, puis l'activer depuis la page de gestion des plugins.
+Installer le plugin eCupra dans Jeedom, puis l'activer depuis la page de gestion des plugins.
 
 Après installation ou mise à jour, le plugin prépare automatiquement son répertoire sécurisé destiné aux sessions de connexion.
 
@@ -117,7 +117,7 @@ Elle ne demande pas de nouvelles données au véhicule et ne modifie aucun param
 
 **À utiliser avec parcimonie !** Les données étant normalement synchronisées automatiquement toutes les 15 minutes, les déclenchements manuels répétés n'apportent généralement rien.
 
-En cas de problème, consulter le journal **cupraConnect** dans Jeedom.
+En cas de problème, consulter le journal **eCupra** dans Jeedom.
 
 ## Identification des véhicules
 
